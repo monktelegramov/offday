@@ -29,4 +29,5 @@ adb shell uiautomator dump /sdcard/app.xml
 adb exec-out cat /sdcard/app.xml > /tmp/evidence/start.xml
 grep -q 'Проверить' /tmp/evidence/start.xml
 echo 'First launch in airplane mode OK'
-if [ -f android/test.py ]; then python3 android/test.py; fi
+python3 android/test.py
+
