@@ -5,12 +5,35 @@ self.addEventListener("install", (event) =>
   event.waitUntil(
     (async () => {
       const cache = await caches.open(name);
-      for (let i = 0; i < paths.length; i += 8)
-        await cache.addAll(
-          paths
-            .slice(i, i + 8)
-            .map((url) => new Request(url, { cache: "reload" })),
-        );
+      const separate = paths.filter(
+        (_, index) => !files[index].startsWith("vendor/cmaps/"),
+      );
+      const installMaps = async () => {
+        const response = await fetch(bundle, { cache: "reload" });
+        if (!response.ok) throw Error("Missing PDF maps");
+        const bytes = await response.arrayBuffer();
+        if (bytes.byteLength !== maps.reduce((sum, [, n]) => sum + n, 0))
+          throw Error("Incomplete PDF maps");
+        let offset = 0;
+        for (let i = 0; i < maps.length; i += 16) {
+          await Promise.all(
+            maps.slice(i, i + 16).map(([url, len]) => {
+              const part = bytes.slice(offset, offset + len);
+              offset += len;
+              return cache.put(url, new Response(part));
+            }),
+          );
+        }
+      };
+      const installOther = async () => {
+        for (let i = 0; i < separate.length; i += 12)
+          await cache.addAll(
+            separate
+              .slice(i, i + 12)
+              .map((url) => new Request(url, { cache: "reload" })),
+          );
+      };
+      await Promise.all([installMaps(), installOther()]);
     })(),
   ),
 );

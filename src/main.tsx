@@ -68,8 +68,10 @@ import {
 import { Scene } from "./Scene";
 import "@fontsource-variable/manrope";
 import "./app.css";
-if (import.meta.env.PROD && "serviceWorker" in navigator)
-  navigator.serviceWorker.register("./sw.js").catch(() => undefined);
+const installation =
+  import.meta.env.PROD && "serviceWorker" in navigator
+    ? navigator.serviceWorker.register("./sw.js").catch(() => undefined)
+    : Promise.resolve(undefined);
 const nav = [
   ["Обзор", LayoutGrid],
   ["Материалы", FolderOpen],
@@ -136,6 +138,25 @@ function App() {
     [fav, favorite] = useState(false),
     [filter, category] = useState(""),
     [order, sort] = useState("Время");
+  const [installing, setInstalling] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void installation.then((reg) => {
+      const worker = reg?.installing;
+      if (!worker || navigator.serviceWorker.controller) return;
+      const update = () => {
+        if (alive)
+          setInstalling(
+            ["installing", "installed", "activating"].includes(worker.state),
+          );
+      };
+      update();
+      worker.addEventListener("statechange", update);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [resources, report] = useState<Awaited<ReturnType<typeof audit>>>(null),
     [bad, broken] = useState(new Set<string>()),
     [checking, checkingNow] = useState(false);
@@ -492,7 +513,11 @@ function App() {
                       Проверить <ArrowRight />
                     </button>
                     {!checking && (!resources || resources.missing > 0) && (
-                      <small className="pending">Кеш не проверен</small>
+                      <small className="pending">
+                        {installing
+                          ? "Загружаем для офлайна…"
+                          : "Кеш не проверен"}
+                      </small>
                     )}
                   </div>
                 </section>
@@ -1133,7 +1158,9 @@ function App() {
                     ? "Проверяем…"
                     : resources && !resources.missing
                       ? "Ресурсы приложения доступны"
-                      : "Загрузка не подтверждена"}
+                      : installing
+                        ? "Подготовка к офлайн-работе…"
+                        : "Загрузка не подтверждена"}
                 </b>
                 <small>
                   {resources
@@ -1147,7 +1174,7 @@ function App() {
                     ? "Демо. Примеры из приложения."
                     : "Проверяем расшифровку и открытие файлов (для PDF — первую страницу)."}
                 </small>
-                {(!resources || !!resources.missing) && (
+                {!installing && (!resources || !!resources.missing) && (
                   <button
                     disabled={busy}
                     onClick={() =>
