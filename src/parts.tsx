@@ -472,7 +472,8 @@ export function Detail({
                 if (confirm("Скачать незашифрованный оригинал на устройство?"))
                   void fetch(c.file!.data)
                     .then((r) => r.blob())
-                    .then((b) => download(b, c.file!.name));
+                    .then((b) => download(b, c.file!.name))
+                    .catch(() => alert("Не удалось сохранить файл."));
               }}
             >
               <Download />
@@ -627,7 +628,9 @@ export function Selection({
         onSubmit={(e) => {
           e.preventDefault();
           if (!backup) {
-            window.print();
+            if (import.meta.env.VITE_ANDROID === "1")
+              window.prompt("offday:print", "");
+            else window.print();
             return;
           }
           const form = new FormData(e.currentTarget);

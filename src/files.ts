@@ -1,7 +1,25 @@
 import { sensitive, type Card } from "./vault";
 const dir = new URL("./vendor/", location.href).href;
 export const isPdf = (data: string) => data.startsWith("data:application/pdf");
-export function download(blob: Blob, name: string) {
+export async function download(blob: Blob, name: string) {
+  if (import.meta.env.VITE_ANDROID === "1") {
+    const send = (op: string, payload: string) => {
+      if (window.prompt("offday:" + op, payload) !== "ok")
+        throw Error("Не удалось передать файл Android.");
+    };
+    send("begin", String(blob.size));
+    for (let i = 0; i < blob.size; i += 49152) {
+      const bytes = new Uint8Array(
+        await blob.slice(i, i + 49152).arrayBuffer(),
+      );
+      let text = "";
+      for (let j = 0; j < bytes.length; j += 4096)
+        text += String.fromCharCode(...bytes.subarray(j, j + 4096));
+      send("part", btoa(text));
+    }
+    send("save", name);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

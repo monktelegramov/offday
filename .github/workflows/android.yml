@@ -1,0 +1,46 @@
+name: Android offline
+on:
+  push:
+    branches: [android-v0.1.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Android APK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned
+          path: OffDay-unsigned.apk
+          retention-days: 7
+      - name: Sign disposable test copy
+        run: |
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/ci.p12" -storepass testonly -keypass testonly -alias ci -dname CN=CI -keyalg RSA -validity 2
+          apksigner sign --ks "$RUNNER_TEMP/ci.p12" --ks-pass pass:testonly --out /tmp/OffDay.apk OffDay-unsigned.apk
+          apksigner verify --verbose /tmp/OffDay.apk
+      - name: Run Android offline
+        run: bash android/emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-offline-evidence
+          path: /tmp/evidence
+          retention-days: 7

@@ -193,6 +193,14 @@ export async function storage(change?: { revision?: string; blob?: Blob }) {
   }
 }
 export async function audit(repair = false) {
+  if (import.meta.env.VITE_ANDROID === "1") {
+    const value = window.prompt("offday:audit", "");
+    if (!value) return null;
+    const [total, missing] = value.split(",").map(Number);
+    return Number.isInteger(total) && Number.isInteger(missing)
+      ? { total, missing }
+      : null;
+  }
   const sw = navigator.serviceWorker?.controller;
   if (!sw) return null;
   return new Promise<{ total: number; missing: number } | null>((resolve) => {
