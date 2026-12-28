@@ -3,11 +3,21 @@ set -euo pipefail
 mkdir -p /tmp/evidence
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
 sudo setfacl -m "u:$(id -un):rw" /dev/kvm || sudo chown "$(id -un)" /dev/kvm
+sudo apt-get -qq update > /tmp/apt-update.log
+sudo apt-get -qq install -y --no-install-recommends libpulse0 libxkbcommon0 libxcb-cursor0 libgl1 > /tmp/apt.log
+export ANDROID_USER_HOME="$HOME/.android"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-35;google_apis;x86_64'
 sdkmanager "$image" >/tmp/install.log
 echo 'Android image installed'
 emulator -version | head -4 || true
-echo no | avdmanager create avd --name test35 --package "$image" --force >/dev/null
+echo no | avdmanager create avd --name test35 --package "$image" --force --path "$ANDROID_AVD_HOME/test35.avd"
+if [[ ! -f "$ANDROID_AVD_HOME/test35.ini" ]]; then
+  test -s "$ANDROID_AVD_HOME/test35.avd/config.ini"
+  printf 'avd.ini.encoding=UTF-8\npath=%s/test35.avd\ntarget=android-35\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/test35.ini"
+fi
+emulator -list-avds
 emulator -avd test35 -no-window -no-snapshot -no-boot-anim -noaudio -gpu swiftshader -memory 3072 -cores 2 -camera-back none -camera-front none > /tmp/emu.log 2>&1 &
 pid=$!
 trap 'tail -20 /tmp/emu.log; timeout 10 adb logcat -d -s AndroidRuntime chromium > /tmp/evidence/log.txt || true; timeout 10 adb emu kill || true' EXIT
@@ -36,5 +46,6 @@ adb exec-out cat /sdcard/app.xml > /tmp/evidence/start.xml
 grep -q 'Проверить' /tmp/evidence/start.xml
 echo 'First launch in airplane mode OK'
 python3 android/test.py
+
 
 
