@@ -1,0 +1,35 @@
+{
+  "name": "offday",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node assets.mjs && vite",
+    "build": "tsc --noEmit && node assets.mjs && vite build && node sw.mjs",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "lucide-react": "1.96.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "zod": "4.6.7",
+    "zxing-wasm": "3.1.9"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "pdf-lib": "1.17.1",
+    "prettier": "3.10.3",
+    "qrcode": "1.5.4",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
