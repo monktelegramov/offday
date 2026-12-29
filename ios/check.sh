@@ -3,6 +3,7 @@ set -euo pipefail
 mkdir -p build/evidence
 xcodebuild -project ios/OffDay.xcodeproj -scheme OffDay -configuration Release -derivedDataPath build/sim -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build -quiet
 device=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; print(next(d["udid"] for rt,ds in sorted(json.load(sys.stdin)["devices"].items(), reverse=True) if "iOS" in rt for d in ds if "iPhone" in d["name"]))')
+xcrun simctl list devices available | grep "$device"
 xcrun simctl boot "$device"
 xcrun simctl bootstatus "$device" -b
 app=io.github.monktelegramov.offday
