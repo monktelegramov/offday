@@ -7,8 +7,37 @@ on:
 permissions:
   contents: read
 jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check Swift syntax and prepare embedded resources
+        run: |
+          swiftc -frontend -parse ios/*.swift
+          npm ci
+          VITE_IOS=1 npm run build
+          node ios/prepare.mjs
+      - name: Test embedded files in WebKit with a simulated vault
+        run: |
+          npx playwright install --with-deps webkit
+          node ios/webkit.cjs
+      - name: Package the self-contained Xcode project
+        run: zip -qr OffDay-iPhone-Xcode.zip ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iphone-project
+          path: OffDay-iPhone-Xcode.zip
+          retention-days: 7
   iphone:
-    runs-on: xcode-27
+    runs-on: macos-15-intel
+    needs: webkit
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v5
