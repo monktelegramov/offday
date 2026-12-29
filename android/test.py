@@ -35,13 +35,15 @@ def find(name,attempts=3):
         if ns:return ns[0]
     raise AssertionError('Not found '+name+': '+str([label(n)[:55] for n in nodes if label(n)])[:800])
 def tap(node):
+    print('Tapping',label(node)[:45],node.get('bounds'),flush=True)
     shell('input','tap',*center(node))
 def click(name):
     tap(find(name))
 def close():
     shell('input','keyevent','4')
 def down():
-    shell('input','swipe','550','1560','550','420','360')
+    # The preview has its own scrollable viewport. Use the dialog gutter.
+    shell('input','swipe','78','1550','78','400','380')
     time.sleep(.8)
 def fill_passwords(count):
     fields=[n for n in tree() if n.get('class')=='android.widget.EditText']
@@ -88,13 +90,26 @@ try:
     click('OfflineTicket')
     find('QR и штрихкод',3)
     shot('import')
-    down()
-    for _ in range(2):
-        if any('Проверил содержимое' in label(n) for n in tree()): break
+    for _ in range(4):
         down()
-    click('Проверил содержимое')
-    click('Сохранить')
-    find('OfflineTicket',3)
+    shot('bottom')
+    for attempt in range(3):
+        nodes=tree()
+        (out/f'bottom{attempt}.xml').write_bytes((out/'last.xml').read_bytes())
+        checks=[n for n in nodes if n.get('checkable')=='true' and 300<center(n)[1]<1730]
+        if not checks:
+            down()
+            continue
+        ack=max(checks,key=lambda n:center(n)[1])
+        if ack.get('checked')!='true':
+            tap(ack)
+            time.sleep(.6)
+        shot('ack')
+        click('Сохранить')
+        time.sleep(1)
+        if any('Подробнее OfflineTicket' in label(n) or '1 из 1 на устройстве' in label(n) for n in tree()):break
+        down()
+    find('1 из 1 на устройстве',3)
     shot('saved')
     print('Imported PNG through Android system picker',flush=True)
     shell('am','force-stop',package)
@@ -105,7 +120,7 @@ try:
     fill_passwords(1)
     click('Разблокировать')
     find('OfflineTicket',3)
-    click('OfflineTicket')
+    click('Подробнее OfflineTicket') if any('Подробнее OfflineTicket' in label(n) for n in tree()) else click('OfflineTicket')
     find('OfflineTicket.png')
     shot('reopened')
     check()
