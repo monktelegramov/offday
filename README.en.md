@@ -2,11 +2,15 @@
 
 [Open the app](https://monktelegramov.github.io/offday/) · [Release v0.1.0](https://github.com/monktelegramov/offday/releases/tag/v0.1.0) · [Русский](README.md) · [CI](https://github.com/monktelegramov/offday/actions)
 
+**Android** · [Download the signed v0.1.0 APK](https://github.com/monktelegramov/offday/releases/download/v0.1.0/OffDay-v0.1.0.apk) · [Install and transfer data](android/README.md)
+
+The standalone APK includes all resources and works offline from first launch. It requires Android 9+ and a recent Android System WebView. The APK requests no INTERNET permission. Its vault is separate from the PWA.
+
 A free Russian-language organizer for days without mobile data. Keep tickets, addresses, contact notes, static codes and checklists together. Check the actual local files before leaving home. No sign-up, cloud OCR, analytics or API key is required.
 
 ![Desktop overview](docs/desktop.png)
 
-## First use
+## First use on the web
 
 1. Open the site online. Try the fictional demo ticket, favorites, search and checklists. Demo edits last until reload. To install, use your browser's install menu or Safari's Share → Add to Home Screen. Launch the installed copy online first. Its storage may be separate from the browser's.
 2. Select **Добавить** (Add) and choose a unique long passphrase. Keep it safe. There is no password recovery service. Click **Мой день** to create another set.

@@ -1,7 +1,8 @@
 name: Android offline
 on:
   push:
-    branches: [android-v0.1.0]
+    branches: [main, android-v0.1.0]
+    paths: ['android/**', 'src/**', 'public/**', 'package*.json', 'assets.mjs', 'index.html', '.github/workflows/android.yml']
   workflow_dispatch:
     inputs:
       release:
@@ -62,5 +63,3 @@ jobs:
           name: android-offline-evidence
           path: /tmp/evidence
           retention-days: 7
-
-
