@@ -14,7 +14,7 @@ def shell(*args):
 def shot(name):
     (out/(name+'.png')).write_bytes(adb('exec-out','screencap','-p'))
 def tree():
-    for _ in range(3):
+    for _ in range(5):
         time.sleep(0.6)
         result=shell('uiautomator','dump','/sdcard/app.xml')
         if 'dumped to' not in result: continue
@@ -27,7 +27,7 @@ def label(node):
 def center(n):
     l,t,r,b=map(int,re.findall(r'-?\d+',n.get('bounds')))
     return ((l+r)//2,(t+b)//2)
-def find(name,attempts=2):
+def find(name,attempts=3):
     for _ in range(attempts):
         nodes=tree()
         ns=[n for n in nodes if label(n)==name]
@@ -68,6 +68,7 @@ try:
     find('ресурсов внутри APK')
     shot('resources')
     close()
+    time.sleep(1)
     click('Открыть билет')
     find('Демо-билет.png')
     shot('demo')
@@ -75,9 +76,11 @@ try:
     print('Bundled resources and demo ticket OK',flush=True)
     adb('push','dist/vendor/demo.png','/sdcard/Download/OfflineTicket.png')
     shell('am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file:///sdcard/Download/OfflineTicket.png')
+    time.sleep(1)
     click('Добавить')
     fill_passwords(2)
     click('Создать хранилище')
+    time.sleep(2)
     find('Импортировать файл',3)
     click('Импортировать файл')
     time.sleep(1)
@@ -99,7 +102,7 @@ try:
     shell('am','force-stop',package)
     check()
     shell('am','start','-W','-n',package+'/.MainActivity')
-    time.sleep(2)
+    time.sleep(5)
     click('Открыть хранилище')
     fill_passwords(1)
     click('Разблокировать')
@@ -111,5 +114,3 @@ try:
     print('Force-stop, relaunch, unlock and original PNG offline OK',flush=True)
 finally:
     shot('last')
-
-

@@ -39,13 +39,14 @@ adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on | grep -q 1
 adb install /tmp/OffDay.apk
 adb shell am start -W -n io.github.monktelegramov.offday/.MainActivity
-sleep 8
-adb exec-out screencap -p > /tmp/evidence/start.png
-adb shell uiautomator dump /sdcard/app.xml
-adb exec-out cat /sdcard/app.xml > /tmp/evidence/start.xml
+sleep 12
+for attempt in {1..9}; do
+  adb shell uiautomator dump /sdcard/app.xml || true
+  adb exec-out cat /sdcard/app.xml > /tmp/evidence/start.xml || true
+  adb exec-out screencap -p > /tmp/evidence/start.png
+  if grep -q 'Проверить' /tmp/evidence/start.xml; then break; fi
+  sleep 3
+done
 grep -q 'Проверить' /tmp/evidence/start.xml
 echo 'First launch in airplane mode OK'
 python3 android/test.py
-
-
-
