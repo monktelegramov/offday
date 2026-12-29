@@ -42,8 +42,15 @@ adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on | grep -q 1
 adb shell settings get global mobile_data
 adb shell settings get global wifi_on | grep -qE '^(0|3)$'
-if adb shell ip route show table all | grep -E '^default .*dev (wlan|rmnet|eth)'; then exit 1; fi
-echo 'Airplane mode active, mobile data and Wi-Fi disabled, no default route'
+# Android keeps stale routes for a disconnected Wi-Fi interface while it shuts down.
+for i in {1..15}; do
+  if ! adb shell ip route get 1.1.1.1; then break; fi
+  sleep 2
+done
+adb shell ip route show table all | grep '^default ' || true
+if adb shell ip route get 1.1.1.1; then exit 1; fi
+if adb shell ip -6 route get 2606:4700:4700::1111; then exit 1; fi
+echo 'Airplane mode active, mobile data and Wi-Fi disabled, no usable external route'
 adb install --no-incremental /tmp/OffDay.apk
 if [[ -f "$RUNNER_TEMP/ci.p12" ]]; then
   bash android/probe.sh
