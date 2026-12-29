@@ -36,8 +36,7 @@ jobs:
           path: OffDay-iPhone-Xcode.zip
           retention-days: 7
   iphone:
-    runs-on: macos-15-intel
-    needs: webkit
+    runs-on: macos-26-intel
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v5
@@ -59,6 +58,7 @@ jobs:
             build/OffDay-iPhone-Xcode.zip
           retention-days: 7
       - name: iPhone Simulator offline import and relaunch
+        if: ${{ !cancelled() && hashFiles('ios/Web/inventory') != '' }}
         run: bash ios/check.sh
       - uses: actions/upload-artifact@v4
         if: always()

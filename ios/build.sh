@@ -10,8 +10,8 @@ app=build/ios/Payload/OffDay.app
 test -s "$app/Web/vendor/rus.traineddata.gz"
 test -s "$app/Web/vendor/zxing_reader.wasm"
 test -s "$app/Assets.car"
-lipo -verify_arch arm64 "$app/OffDay"
-if strings "$app/OffDay" | grep 'OFFDAY_TEST'; then exit 1; fi
+lipo "$app/OffDay" -verify_arch arm64
+if LC_ALL=C grep -a -q 'OFFDAY_TEST' "$app/OffDay"; then exit 1; fi
 (cd build/ios; zip -qry ../OffDay-v0.1.0-unsigned.ipa Payload)
 zip -qry build/OffDay-iPhone-Xcode.zip ios -x '*/xcuserdata/*' '*/.DS_Store'
 shasum -a 256 build/*.ipa
