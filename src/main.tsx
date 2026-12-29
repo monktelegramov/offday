@@ -68,7 +68,8 @@ import {
 import { Scene } from "./Scene";
 import "@fontsource-variable/manrope";
 import "./app.css";
-const apk = import.meta.env.VITE_ANDROID === "1";
+const iphone = import.meta.env.VITE_IOS === "1";
+const apk = import.meta.env.VITE_ANDROID === "1" || iphone;
 const installation =
   !apk && import.meta.env.PROD && "serviceWorker" in navigator
     ? navigator.serviceWorker.register("./sw.js").catch(() => undefined)
@@ -775,7 +776,7 @@ function App() {
               )}
               {mode === "failed" && (
                 <p>
-                  Проверьте доступ к IndexedDB и свободное место в браузере.
+                  Проверьте доступ к хранилищу и свободное место на устройстве.
                 </p>
               )}
               {mode !== "wait" && (
@@ -907,10 +908,10 @@ function App() {
               )}
               {apk ? (
                 <>
-                  <h3>Приложение Android</h3>
+                  <h3>Приложение {iphone ? "iPhone" : "Android"}</h3>
                   <p>
-                    Все ресурсы встроены в APK. Для переноса данных из браузера
-                    создайте архив и откройте его через «Действия» →
+                    Все ресурсы встроены в приложение. Для переноса данных из
+                    браузера создайте архив и откройте его через «Действия» →
                     «Восстановить из архива».
                   </p>
                 </>
@@ -1182,9 +1183,13 @@ function App() {
                       resources.missing +
                       " из " +
                       resources.total +
-                      (apk ? " ресурсов внутри APK. " : " файлов в кеше. ")
+                      (iphone
+                        ? " ресурсов внутри приложения. "
+                        : apk
+                          ? " ресурсов внутри APK. "
+                          : " файлов в кеше. ")
                     : apk
-                      ? "Не удалось проверить ресурсы APK. "
+                      ? "Не удалось проверить ресурсы приложения. "
                       : "При первом запуске дождитесь установки с сетью. "}
                   {demo
                     ? "Демо. Примеры из приложения."
@@ -1302,7 +1307,12 @@ function App() {
               </small>
               <label>
                 Архив
-                <input type="file" name="archive" required accept=".offday" />
+                <input
+                  type="file"
+                  name="archive"
+                  required
+                  accept={iphone ? undefined : ".offday"}
+                />
               </label>
               <Secret label="Фраза архива" />
               <button className="primary">

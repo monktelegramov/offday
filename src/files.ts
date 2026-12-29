@@ -2,10 +2,13 @@ import { sensitive, type Card } from "./vault";
 const dir = new URL("./vendor/", location.href).href;
 export const isPdf = (data: string) => data.startsWith("data:application/pdf");
 export async function download(blob: Blob, name: string) {
-  if (import.meta.env.VITE_ANDROID === "1") {
+  if (
+    import.meta.env.VITE_ANDROID === "1" ||
+    import.meta.env.VITE_IOS === "1"
+  ) {
     const send = (op: string, payload: string) => {
       if (window.prompt("offday:" + op, payload) !== "ok")
-        throw Error("Не удалось передать файл Android.");
+        throw Error("Не удалось передать файл системе.");
     };
     send("begin", String(blob.size));
     for (let i = 0; i < blob.size; i += 49152) {

@@ -1,0 +1,30 @@
+// !$*UTF8*$!
+{archiveVersion=1;classes={};objectVersion=56;objects={
+111111111111111111111130 = {isa = PBXFileReference; path = OffDayApp.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+111111111111111111111140 = {isa = PBXBuildFile; fileRef = 111111111111111111111130; };
+111111111111111111111131 = {isa = PBXFileReference; path = BundleServer.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+111111111111111111111141 = {isa = PBXBuildFile; fileRef = 111111111111111111111131; };
+111111111111111111111132 = {isa = PBXFileReference; path = Vault.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+111111111111111111111142 = {isa = PBXBuildFile; fileRef = 111111111111111111111132; };
+111111111111111111111133 = {isa = PBXFileReference; path = SimulatorProbe.swift; sourceTree = "<group>"; lastKnownFileType = sourcecode.swift; };
+111111111111111111111143 = {isa = PBXBuildFile; fileRef = 111111111111111111111133; };
+111111111111111111111134 = {isa = PBXFileReference; path = Web; sourceTree = "<group>"; lastKnownFileType = folder; };
+111111111111111111111144 = {isa = PBXBuildFile; fileRef = 111111111111111111111134; };
+111111111111111111111135 = {isa = PBXFileReference; path = Assets.xcassets; sourceTree = "<group>"; lastKnownFileType = folder.assetcatalog; };
+111111111111111111111145 = {isa = PBXBuildFile; fileRef = 111111111111111111111135; };
+111111111111111111111136 = {isa = PBXFileReference; path = Info.plist; sourceTree = "<group>"; lastKnownFileType = text.plist.xml; };
+111111111111111111111150 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = OffDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+111111111111111111111151 = {isa = PBXGroup; sourceTree = "<group>"; children = (111111111111111111111130,111111111111111111111131,111111111111111111111132,111111111111111111111133,111111111111111111111134,111111111111111111111135,111111111111111111111136,111111111111111111111152,); };
+111111111111111111111152 = {isa = PBXGroup; sourceTree = "<group>"; name = Products; children = (111111111111111111111150,); };
+111111111111111111111153 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (111111111111111111111140,111111111111111111111141,111111111111111111111142,111111111111111111111143,); };
+111111111111111111111154 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (111111111111111111111144,111111111111111111111145,); };
+111111111111111111111155 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; runOnlyForDeploymentPostprocessing = 0; files = (); };
+111111111111111111111156 = {isa = PBXNativeTarget; name = OffDay; productName = OffDay; productType = "com.apple.product-type.application"; dependencies = (); buildRules = (); buildPhases = (111111111111111111111153,111111111111111111111155,111111111111111111111154,); buildConfigurationList = 111111111111111111111158; productReference = 111111111111111111111150; };
+111111111111111111111157 = {isa = PBXProject; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; knownRegions = (ru, en, Base,); mainGroup = 111111111111111111111151; productRefGroup = 111111111111111111111152; buildConfigurationList = 111111111111111111111159; projectDirPath = ""; projectRoot = ""; targets = (111111111111111111111156,); };
+111111111111111111111158 = {isa = XCConfigurationList; buildConfigurations = (111111111111111111111160,111111111111111111111161,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+111111111111111111111159 = {isa = XCConfigurationList; buildConfigurations = (111111111111111111111162,111111111111111111111163,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+111111111111111111111160 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = io.github.monktelegramov.offday; PRODUCT_NAME = OffDay; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; };
+111111111111111111111161 = {isa = XCBuildConfiguration; name = Release; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = io.github.monktelegramov.offday; PRODUCT_NAME = OffDay; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; };
+111111111111111111111162 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; };
+111111111111111111111163 = {isa = XCBuildConfiguration; name = Release; buildSettings = {SDKROOT = iphoneos; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O";}; };
+};rootObject = 111111111111111111111157; }

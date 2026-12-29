@@ -1,0 +1,39 @@
+name: iPhone offline
+on:
+  push:
+    branches: [ios-v0.1.0, main]
+    paths: ['ios/**', 'src/**', 'public/**', 'index.html', 'assets.mjs', 'package*.json', '.github/workflows/iphone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build arm64 and export Xcode project
+        run: |
+          xcodebuild -version
+          bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iphone-device
+          path: |
+            build/*.ipa
+            build/OffDay-iPhone-Xcode.zip
+          retention-days: 7
+      - name: iPhone Simulator offline import and relaunch
+        run: bash ios/check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-evidence
+          path: build/evidence
+          retention-days: 7

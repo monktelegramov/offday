@@ -14,3 +14,11 @@ playwright-report/
 *.jks
 *.keystore
 *.idsig
+
+ios/Web/
+ios/Assets.xcassets/
+*.ipa
+*.mobileprovision
+xcuserdata/
+DerivedData/
+build/

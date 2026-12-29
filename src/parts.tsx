@@ -628,7 +628,10 @@ export function Selection({
         onSubmit={(e) => {
           e.preventDefault();
           if (!backup) {
-            if (import.meta.env.VITE_ANDROID === "1")
+            if (
+              import.meta.env.VITE_ANDROID === "1" ||
+              import.meta.env.VITE_IOS === "1"
+            )
               window.prompt("offday:print", "");
             else window.print();
             return;

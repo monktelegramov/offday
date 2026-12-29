@@ -146,6 +146,10 @@ const database = () =>
   });
 // Serialize the revision check and write in the same transaction across tabs.
 export async function storage(change?: { revision?: string; blob?: Blob }) {
+  if (import.meta.env.VITE_IOS === "1") {
+    const { iosStorage } = await import("./ios");
+    return iosStorage(change);
+  }
   const bytes = await change?.blob?.arrayBuffer();
   const db = await database();
   try {
@@ -193,7 +197,10 @@ export async function storage(change?: { revision?: string; blob?: Blob }) {
   }
 }
 export async function audit(repair = false) {
-  if (import.meta.env.VITE_ANDROID === "1") {
+  if (
+    import.meta.env.VITE_ANDROID === "1" ||
+    import.meta.env.VITE_IOS === "1"
+  ) {
     const value = window.prompt("offday:audit", "");
     if (!value) return null;
     const [total, missing] = value.split(",").map(Number);
