@@ -251,6 +251,10 @@ function App() {
     try {
       localStorage.setItem("offday-dark", dark ? "1" : "0");
       localStorage.setItem("offday-large", large ? "1" : "0");
+      if (iphone)
+        void import("./ios")
+          .then((m) => m.saveAppearance(dark, large))
+          .catch(() => {});
     } catch {
       /* optional preferences */
     }

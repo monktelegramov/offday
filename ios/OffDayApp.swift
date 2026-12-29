@@ -72,6 +72,10 @@ final class Host: UIViewController, WKNavigationDelegate, WKUIDelegate, UIDocume
             let config=WKWebViewConfiguration()
             config.websiteDataStore = .nonPersistent()
             config.userContentController.add(rules)
+            let dark=UserDefaults.standard.bool(forKey:"dark") ? "1":"0"
+            let large=UserDefaults.standard.bool(forKey:"large") ? "1":"0"
+            let restore="localStorage.setItem('offday-dark','\(dark)');localStorage.setItem('offday-large','\(large)')"
+            config.userContentController.addUserScript(WKUserScript(source:restore,injectionTime:.atDocumentStart,forMainFrameOnly:true))
             self.vault.origin=url
             config.userContentController.addScriptMessageHandler(self.vault,contentWorld:.page,name:"vault")
             let w=WKWebView(frame:.zero,configuration:config)

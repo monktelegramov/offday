@@ -28,6 +28,11 @@ final class Vault: NSObject, WKScriptMessageHandlerWithReply {
     }
 
     private func operation(_ op:String,_ value:String) throws -> String {
+        if op=="appearance" {
+            UserDefaults.standard.set(value.hasPrefix("1"),forKey:"dark")
+            UserDefaults.standard.set(value.hasSuffix("1"),forKey:"large")
+            return ""
+        }
         let fm=FileManager.default
         var folder=try fm.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true).appendingPathComponent("OffDay",isDirectory:true)
         try fm.createDirectory(at:folder,withIntermediateDirectories:true)

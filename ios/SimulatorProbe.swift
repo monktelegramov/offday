@@ -24,7 +24,10 @@ enum SimulatorProbe {
         try{
           if(!isSecureContext||!crypto.subtle)throw Error('No Web Crypto')
           let blocked=false
-          try{await fetch('https://example.invalid/offline-check')}catch{blocked=true}
+          let csp=false
+          document.addEventListener('securitypolicyviolation',e=>{if(e.effectiveDirective==='connect-src') csp=true})
+          try{await fetch('https://monktelegramov.github.io/offday/',{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})}catch{blocked=true}
+          await until(()=>csp,'external connection was not rejected by the policy')
           if(!blocked)throw Error('External request allowed')
           if(stage==='import'){
             await tap('.hero button')

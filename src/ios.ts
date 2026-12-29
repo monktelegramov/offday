@@ -4,6 +4,15 @@ type RecordData = { revision: string; blob: Blob };
 type Bridge = {
   postMessage: (body: { op: string; value: string }) => Promise<string>;
 };
+export async function saveAppearance(dark: boolean, large: boolean) {
+  const { vault } = (
+    window as unknown as { webkit: { messageHandlers: { vault: Bridge } } }
+  ).webkit.messageHandlers;
+  await vault.postMessage({
+    op: "appearance",
+    value: [Number(dark), Number(large)].join(""),
+  });
+}
 let queue = Promise.resolve();
 export function iosStorage(change?: Change): Promise<RecordData | undefined> {
   const request = queue.then(async () => {
