@@ -21,11 +21,7 @@ apksigner sign --ks "$RUNNER_TEMP/ci.p12" --ks-pass pass:testonly --out "$out/pr
 adb install "$out/probe.apk"
 for stage in import unlock; do
     adb shell am force-stop io.github.monktelegramov.offday
-    adb shell settings get global airplane_mode_on | grep -q 1
-    adb shell settings get global wifi_on | grep -qE '^(0|3)$'
-    adb shell settings get global mobile_data
-    adb shell ip route show
-    if adb shell ip route get 1.1.1.1; then echo 'External route still present'; exit 1; fi
+    bash android/offline.sh
     adb shell am instrument -w -e stage "$stage" io.github.monktelegramov.offday.test/.OfflineProbe | tee "$out/result"
     for shot in start resources demo import saved reopened error; do
         if adb shell test -f "/sdcard/$shot.png"; then adb pull "/sdcard/$shot.png" /tmp/evidence/; fi
