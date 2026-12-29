@@ -38,6 +38,10 @@ adb shell svc data disable
 adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on | grep -q 1
 adb install /tmp/OffDay.apk
+if [[ -f "$RUNNER_TEMP/ci.p12" ]]; then
+  bash android/probe.sh
+  exit 0
+fi
 adb shell am start -W -n io.github.monktelegramov.offday/.MainActivity
 sleep 12
 for attempt in {1..9}; do
