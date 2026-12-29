@@ -48,7 +48,7 @@ public final class OfflineProbe extends Instrumentation {
         click("dialog form button.primary");
     }
     private void capture(String name) throws Exception {
-        Thread.sleep(800);
+        Thread.sleep(2500);
         try(ParcelFileDescriptor.AutoCloseInputStream pipe=new ParcelFileDescriptor.AutoCloseInputStream(
             getUiAutomation().executeShellCommand("screencap -p /sdcard/"+name+".png"))){
             while(pipe.read()!=-1) { }
