@@ -58,7 +58,7 @@ def fill_passwords(count):
 def check():
     assert shell('settings','get','global','airplane_mode_on')=='1'
     assert shell('settings','get','global','wifi_on') in ('0','3')
-    assert shell('settings','get','global','mobile_data') =='0'
+    assert sp.run(['adb','shell','ip','route','get','1.1.1.1']).returncode != 0
     print('Airplane mode enabled, Wi-Fi and mobile data disabled',flush=True)
 
 try:

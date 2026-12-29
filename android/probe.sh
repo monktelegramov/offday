@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -euxo pipefail
 export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
 sdk="$ANDROID_HOME/platforms/android-35/android.jar"
 out="$(mktemp -d)"
@@ -23,7 +23,9 @@ for stage in import unlock; do
     adb shell am force-stop io.github.monktelegramov.offday
     adb shell settings get global airplane_mode_on | grep -q 1
     adb shell settings get global wifi_on | grep -qE '^(0|3)$'
-    adb shell settings get global mobile_data | grep -qE '^(0|null)$'
+    adb shell settings get global mobile_data
+    adb shell ip route show
+    if adb shell ip route get 1.1.1.1; then echo 'External route still present'; exit 1; fi
     adb shell am instrument -w -e stage "$stage" io.github.monktelegramov.offday.test/.OfflineProbe | tee "$out/result"
     for shot in start resources demo import saved reopened error; do
         if adb shell test -f "/sdcard/$shot.png"; then adb pull "/sdcard/$shot.png" /tmp/evidence/; fi

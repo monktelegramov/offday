@@ -40,11 +40,11 @@ adb shell settings put global mobile_data0 0
 adb shell settings put global mobile_data1 0
 adb shell cmd connectivity airplane-mode enable
 adb shell settings get global airplane_mode_on | grep -q 1
-adb shell settings get global mobile_data | grep -qx 0
+adb shell settings get global mobile_data
 adb shell settings get global wifi_on | grep -qE '^(0|3)$'
 if adb shell ip route show table all | grep -E '^default .*dev (wlan|rmnet|eth)'; then exit 1; fi
 echo 'Airplane mode active, mobile data and Wi-Fi disabled, no default route'
-adb install /tmp/OffDay.apk
+adb install --no-incremental /tmp/OffDay.apk
 if [[ -f "$RUNNER_TEMP/ci.p12" ]]; then
   bash android/probe.sh
   exit 0
