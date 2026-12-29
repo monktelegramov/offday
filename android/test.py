@@ -96,7 +96,8 @@ try:
     for attempt in range(3):
         nodes=tree()
         (out/f'bottom{attempt}.xml').write_bytes((out/'last.xml').read_bytes())
-        checks=[n for n in nodes if n.get('checkable')=='true' and 300<center(n)[1]<1730]
+        checks=[n for n in nodes if n.get('class')=='android.widget.CheckBox'
+                and 'Проверил содержимое' in label(n) and 300<center(n)[1]<1730]
         if not checks:
             down()
             continue
